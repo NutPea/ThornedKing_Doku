@@ -179,9 +179,67 @@ Wenn sie sterben wird ein Pilz auf ihren Leichen verteilt. Der Dort Wachsende wi
 
 
 \chapter{Game Design}
+
+\section{Klassen}
+Man beginnt mit Klassen mit den Leveln zwischen 5-8. Auf Level 1 sind alle Stats auf 1. Wählt man eine Klasse so werden weniger Stats verteilt. Die Bettle Klasse startet bei Level 1.
+\\
+Endgame Level ist 70 aber man kann unendlich Leveln.Je mehr man investiert desto besser wird es bis zu einem bestimmten Punkt dann wird es ineffizient.
+Jedes Level gibt 3 Lernpunkte.
+\\
+
+
+
+\section{Stats und Balancing}
+\subsection{Strength}
+Erhöht Nahkampf Schaden erheblich und leben nur ein wenig.
+\subsection{Dexterity}
+Erhöht Spunghöhe, Schaden mit Fernkampfwaffen erheblich und Ausdauer geringfügig
+\subsection{Intelligence}
+Erhöht Mana und Spellschaden 
+\subsection{Resilience}
+Veringert Haltbarkeit von Statuseffekte und Blockkraft
+\subsection{Endurance}
+Erhöht Ausdauer stark und Laufgeschwindigkeit
+\subsection{Constitution}
+Erhöht Leben stark
+\subsection{Berechnung}
+Wir nutzen den logaritmus.\\
+m*log(x)\\
+m ist der halbe maximalwert bei dem statt wenn dieser 100 ist. Bei 30 ist es ungefähr 75\% des halben wertes
+x ist der stat selbst.
+\subsubsection{Große Berechnung}
+7 mal log8(x) \\
+\subsubsection{kleine Änderung}
+x/4
+\subsubsection{Leben}
+\[
+f(x)=BaseLeben + 2 * Consitutionen + Strength/4
+\]
+\subsubsection{Ausdauer}
+\[
+f(x)=BaseAusdauer + 2 * Endurance + Dexterity/4
+\]
+\subsubsection{Speed}
+\[
+f(x)=BaseSpeed + 0.75 * Endurance
+\]
+
+\subsubsection{Jump Height}
+\[
+f(x)=baseHeight +0.5 * Dexterity
+\]
+\subsubsection{StatuseffektResilience}
+\[
+f(x)=baseStatEffektLength - 1.5 * Resilience/100 
+\]
+
+\subsubsection{Level}
+\[
+f(x)=50\cdot x\cdot(x+1)
+\]
+
+
 \section{Spielgebiete}
-
-
 \subsection{Der Pass (Tutorial)}
 \subsection{Der letzte Pfad (Erweiterte Einführung)}
 \subsection{Die Brücke}
